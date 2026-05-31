@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swetha Hariharan</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FDFCF9;
+  --bg2:#F5F3EE;
+  --card:#FFFFFF;
+  --text:#1E1D1A;
+  --muted:#72706A;
+  --faint:#B8B5AE;
+  --border:#E8E5DF;
+  --green:#0F6E56;
+  --green-l:#E4F2EE;
+  --green-m:#1D9E75;
+  --amber:#7A5C1E;
+  --amber-l:#FAF3E0;
+  --serif:'Lora',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+::selection{background:var(--green-l)}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 6%;
+  background:rgba(253,252,249,0.9);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.nav-name{font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:0.85rem;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:0.03em;transition:color 0.2s}
+.nav-links a:hover{color:var(--green)}
+
+/* HERO */
+.hero-wrap{max-width:1180px;margin:0 auto;padding:9rem 6% 5rem}
+.hero{display:grid;grid-template-columns:1.1fr 0.9fr;gap:5rem;align-items:center}
+.hero-greeting{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-size:0.82rem;font-weight:500;color:var(--muted);
+  letter-spacing:0.06em;text-transform:uppercase;
+  margin-bottom:0.6rem;
+}
+.hero-greeting-dot{width:7px;height:7px;border-radius:50%;background:var(--green-m)}
+.hero-name{
+  font-family:var(--serif);font-size:4rem;font-weight:600;
+  line-height:1.1;color:var(--text);margin-bottom:0.5rem;
+}
+.hero-name em{font-style:italic;color:var(--green)}
+.hero-jobtitle{
+  font-size:1.05rem;font-weight:600;color:var(--green);
+  margin-bottom:1.25rem;
+}
+.hero-tagline{
+  font-family:var(--serif);font-size:1.2rem;font-style:italic;
+  color:var(--text);line-height:1.65;margin-bottom:0.85rem;
+}
+.hero-role{
+  font-size:0.95rem;color:var(--muted);line-height:1.85;
+  max-width:460px;
+}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0.5rem}
+.pill{
+  display:inline-block;padding:0.55rem 1.3rem;
+  background:var(--green);color:#fff;
+  font-size:0.85rem;font-weight:600;border-radius:100px;
+  text-decoration:none;transition:background 0.2s,transform 0.15s;
+}
+.pill:hover{background:#0a5249;transform:translateY(-1px)}
+.pill-ghost{
+  display:inline-block;padding:0.55rem 1.3rem;
+  border:1.5px solid var(--border);color:var(--text);
+  font-size:0.85rem;font-weight:600;border-radius:100px;
+  text-decoration:none;transition:border-color 0.2s,transform 0.15s;margin-left:0.75rem;
+}
+.pill-ghost:hover{border-color:var(--green);color:var(--green);transform:translateY(-1px)}
+
+/* glance card */
+.glance-stack{display:flex;flex-direction:column;gap:1.25rem}
+.glance-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:18px;padding:1.5rem 1.75rem;
+}
+.glance-label{font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint);margin-bottom:1rem}
+.stat{text-align:center}
+.stat-n{font-family:var(--serif);font-size:2rem;font-weight:600;color:var(--green);line-height:1}
+.stat-l{font-size:0.68rem;color:var(--muted);font-weight:500;margin-top:0.25rem}
+.tag-wrap{display:flex;flex-wrap:wrap;gap:0.5rem}
+.ztag{
+  display:inline-flex;align-items:center;gap:0.35rem;
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;padding:0.35rem 0.8rem;
+  font-size:0.78rem;font-weight:600;color:var(--text);
+}
+.zdot{width:5px;height:5px;border-radius:50%;background:var(--green-m);flex-shrink:0}
+.at-zoho{
+  background:var(--green-l);border-color:rgba(15,110,86,0.18);
+  border-radius:14px;padding:1.25rem 1.5rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.at-zoho-avatar{
+  width:44px;height:44px;border-radius:12px;
+  background:var(--green);display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:1.1rem;font-weight:600;color:#fff;flex-shrink:0;
+}
+.at-zoho-name{font-family:var(--serif);font-size:1.1rem;font-weight:600;color:var(--green)}
+.at-zoho-role{font-size:0.8rem;color:var(--muted);margin-top:0.1rem}
+
+/* ABOUT */
+#about{padding:4rem 6% 7rem;background:var(--card)}
+.about-inner{max-width:1180px;margin:0 auto}
+.two-col{display:grid;grid-template-columns:1fr;gap:3rem;align-items:start;max-width:780px}
+.sec-label{font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--green);margin-bottom:0.6rem}
+.sec-title{font-family:var(--serif);font-size:2.8rem;font-weight:600;line-height:1.15;color:var(--text);margin-bottom:2rem}
+.sec-title em{font-style:italic;color:var(--green)}
+.about-text p{font-size:1rem;color:var(--muted);line-height:1.9;margin-bottom:1.2rem}
+.about-text strong{color:var(--text);font-weight:600}
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-item{
+  display:flex;gap:1.5rem;padding-bottom:2.5rem;
+  position:relative;
+}
+.tl-item:not(:last-child)::before{
+  content:'';position:absolute;left:17px;top:36px;bottom:0;
+  width:1px;background:var(--border);
+}
+.tl-dot{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--green-l);border:1.5px solid rgba(15,110,86,0.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.85rem;flex-shrink:0;margin-top:0.1rem;
+}
+.tl-body{}
+.tl-year{font-size:0.75rem;font-weight:600;color:var(--faint);letter-spacing:0.05em;margin-bottom:0.2rem}
+.tl-title{font-size:1rem;font-weight:600;color:var(--text);margin-bottom:0.3rem}
+.tl-desc{font-size:0.88rem;color:var(--muted);line-height:1.7}
+
+/* WHAT I DO */
+#work-overview{padding:1rem 6% 7rem;background:var(--bg)}
+.work-inner{max-width:1180px;margin:0 auto}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
+.work-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:2rem;
+  transition:transform 0.2s,border-color 0.2s,box-shadow 0.2s;
+}
+.work-card:hover{transform:translateY(-3px);border-color:rgba(15,110,86,0.35);box-shadow:0 12px 32px rgba(15,110,86,0.08)}
+.work-card-icon{
+  width:48px;height:48px;border-radius:14px;
+  background:var(--green-l);display:flex;align-items:center;
+  justify-content:center;font-size:1.3rem;margin-bottom:1.25rem;
+}
+.work-card-title{font-family:var(--serif);font-size:1.35rem;font-weight:600;color:var(--text);margin-bottom:0.6rem}
+.work-card-desc{font-size:0.88rem;color:var(--muted);line-height:1.75;margin-bottom:1.25rem}
+.work-tag-row{display:flex;flex-wrap:wrap;gap:0.4rem}
+.wtag{
+  font-size:0.72rem;font-weight:600;
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:6px;padding:0.2rem 0.6rem;color:var(--muted);
+}
+
+/* FEATURED WORK */
+#projects{padding:4rem 6% 7rem;background:var(--card)}
+.projects-inner{max-width:1180px;margin:0 auto}
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem;margin-top:3.5rem}
+.proj-card{
+  background:var(--bg);border:1px solid var(--border);border-radius:20px;
+  overflow:hidden;transition:transform 0.2s,border-color 0.2s,box-shadow 0.2s;
+}
+.proj-card:hover{transform:translateY(-4px);border-color:rgba(15,110,86,0.3);box-shadow:0 14px 36px rgba(15,110,86,0.09)}
+.proj-img{
+  height:200px;display:flex;align-items:center;justify-content:center;
+  font-size:2.8rem;border-bottom:1px solid var(--border);
+  background:var(--bg2);
+}
+.proj-body{padding:1.75rem}
+.proj-type{
+  display:inline-block;font-size:0.72rem;font-weight:600;
+  letter-spacing:0.06em;text-transform:uppercase;
+  padding:0.3rem 0.75rem;border-radius:100px;margin-bottom:0.9rem;
+}
+.proj-type-event{background:var(--green-l);color:var(--green)}
+.proj-type-tech{background:#EEF2FF;color:#4338CA}
+.proj-type-partner{background:var(--amber-l);color:var(--amber)}
+.proj-type-placeholder{background:var(--bg2);color:var(--faint)}
+.proj-title{font-family:var(--serif);font-size:1.4rem;font-weight:600;color:var(--text);margin-bottom:0.6rem}
+.proj-desc{font-size:0.88rem;color:var(--muted);line-height:1.75}
+.proj-placeholder{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:200px;background:var(--bg2);border-bottom:1px solid var(--border);
+  gap:0.5rem;
+}
+.placeholder-icon{font-size:2rem;opacity:0.3}
+.placeholder-text{font-size:0.8rem;color:var(--faint);font-weight:500}
+
+/* FOOTER */
+footer{padding:6rem 6% 3rem;background:var(--text)}
+.footer-inner{max-width:1180px;margin:0 auto}
+.footer-title{
+  font-family:var(--serif);font-size:3rem;font-weight:600;
+  color:#fff;line-height:1.2;margin-bottom:0.85rem;max-width:600px;
+}
+.footer-title em{font-style:italic;color:var(--green-m)}
+.footer-sub{font-size:0.95rem;color:rgba(255,255,255,0.5);margin-bottom:2.5rem;max-width:440px;line-height:1.8}
+.footer-email{
+  display:inline-block;font-size:1.05rem;font-weight:600;
+  color:var(--green-m);text-decoration:none;
+  border-bottom:1px solid rgba(29,158,117,0.35);padding-bottom:0.2rem;
+  transition:color 0.2s;margin-bottom:4rem;
+}
+.footer-email:hover{color:#fff}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid rgba(255,255,255,0.1);padding-top:2rem;
+  font-size:0.82rem;color:rgba(255,255,255,0.3);
+}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{color:rgba(255,255,255,0.4);text-decoration:none;font-size:0.82rem;font-weight:500;transition:color 0.2s}
+.footer-links a:hover{color:#fff}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .two-col,.work-grid,.projects-grid{grid-template-columns:1fr}
+  .hero-name{font-size:3rem}
+  .sec-title{font-size:2.2rem}
+  .footer-title{font-size:2.2rem}
+  .footer-bottom{flex-direction:column;gap:1rem;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-name" href="#">Swetha Hariharan</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work-overview">What I Do</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#contact">Say Hello</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero">
+    <div>
+      <div class="hero-greeting"><span class="hero-greeting-dot"></span>Hi there, I'm</div>
+      <h1 class="hero-name">Swetha Hariharan</h1>
+      <div class="hero-jobtitle">Enablement Specialist at Zoho Community</div>
+      <p class="hero-tagline">Creating experiences. Driving engagement.<br>Transforming operations into scalable solutions.</p>
+      <p class="hero-role">
+        Blending community, marketing, and technology through CRM, automation, and strategic execution.
+      </p>
+    </div>
+
+    <div class="glance-stack">
+      <div class="glance-card">
+        <div class="glance-label">Career at a Glance</div>
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-n">6</div>
+            <div class="stat-l">Years at Zoho</div>
+          </div>
+          <div class="stat">
+            <div class="stat-n">5+</div>
+            <div class="stat-l">Regions Managed</div>
+          </div>
+          <div class="stat">
+            <div class="stat-n">1000+</div>
+            <div class="stat-l">Events Run</div>
+          </div>
+          <div class="stat">
+            <div class="stat-n">21+</div>
+            <div class="stat-l">Automations Executed</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glance-card">
+        <div class="glance-label">Zoho Products — Hands-on Experience</div>
+        <div class="tag-wrap">
+          <span class="ztag"><span class="zdot"></span>Backstage</span>
+          <span class="ztag"><span class="zdot"></span>Zoho CRM</span>
+          <span class="ztag"><span class="zdot"></span>Creator</span>
+          <span class="ztag"><span class="zdot"></span>Cliq Bot Execution</span>
+          <span class="ztag"><span class="zdot"></span>Bookings</span>
+          <span class="ztag"><span class="zdot"></span>Flow</span>
+          <span class="ztag"><span class="zdot"></span>MCP</span>
+          <span class="ztag"><span class="zdot"></span>Zia Agents</span>
+          <span class="ztag"><span class="zdot"></span>& More</span>
+        </div>
+      </div>
+
+      <div class="at-zoho">
+        <div class="at-zoho-avatar">SH</div>
+        <div>
+          <div class="at-zoho-name">Zoho Corporation</div>
+          <div class="at-zoho-role">Enablement Specialist · Community Team · Chennai, India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="two-col reveal">
+      <div>
+        <div class="sec-label">About Me</div>
+        <h2 class="sec-title">A little bit<br>about <em>my journey</em></h2>
+        <div class="about-text">
+          <p>
+            I joined Zoho in 2020 through the <strong>Zchool of Business</strong>, right after completing 
+            my 12th grade — a journey that shaped my interest in technology, problem-solving, 
+            and building scalable solutions. The program gave me hands-on exposure to business, 
+            marketing, technology, and the Zoho ecosystem from the ground up, and I've been 
+            part of the Zoho journey ever since.
+          </p>
+          <p>
+            Today, I work as an <strong>Enablement Specialist with the Zoho Community team</strong>, 
+            where I focus on tech enablement, workflow automation, CRM-driven solutions, and 
+            event management for the <strong>USA and Canada regions</strong>. My work involves building 
+            systems that simplify processes, improve team efficiency, and create smoother 
+            experiences for both internal teams and community members.
+          </p>
+          <p>
+            Over the years, I've worked on projects involving <strong>chatbot integrations, CRM 
+            customizations, automation workflows, event enablement, and scalable solution 
+            building</strong> — blending community, marketing, and technology through strategic execution.
+          </p>
+          <p>
+            What keeps me motivated is the balance between technology and people. One day 
+            I might be building or troubleshooting an automation workflow, and the next 
+            I could be planning and managing a large-scale community event. I enjoy finding 
+            practical solutions, improving systems, and creating meaningful experiences 
+            through both technology and engagement.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I DO -->
+<section id="work-overview">
+  <div class="work-inner">
+    <div class="reveal">
+      <div class="sec-label">What I Do</div>
+      <h2 class="sec-title">My work, day to day</h2>
+    </div>
+    <div class="work-grid reveal">
+      <div class="work-card">
+        <div class="work-card-title">Event Manager</div>
+        <div class="work-card-desc">
+          I manage events across the US Midwest, Atlantic, Pacific, Mountain regions, 
+          and Canada — from planning the agenda, event promotion to the last follow-up 
+          email. Every event is an opportunity to connect our community.
+        </div>
+        <div class="work-tag-row">
+          <span class="wtag">Zoho Backstage</span>
+          <span class="wtag">Zoho Bookings</span>
+          <span class="wtag">Logistics</span>
+          <span class="wtag">Partner & Customer Coordination</span>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-title">Tech Enablement</div>
+        <div class="work-card-desc">
+          I build and integrate automation workflows to power our community initiatives — 
+          so the team spends less time on repetitive tasks and more time on 
+          what actually matters.
+        </div>
+        <div class="work-tag-row">
+          <span class="wtag">Zoho Creator</span>
+          <span class="wtag">Zoho Flow</span>
+          <span class="wtag">MCP</span>
+          <span class="wtag">Zia Agents</span>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-title">Community Building</div>
+        <div class="work-card-desc">
+          A big part of my role is staying closely connected with regional teams, 
+          partners, and customers for community building — making sure everyone's 
+          aligned and the community experience feels cohesive.
+        </div>
+        <div class="work-tag-row">
+          <span class="wtag">Zoho CRM</span>
+          <span class="wtag">Regional Teams</span>
+          <span class="wtag">Customer Engagement</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED WORK -->
+<section id="projects">
+  <div class="projects-inner">
+    <div class="reveal">
+      <div class="sec-label">Featured Work</div>
+      <h2 class="sec-title">Things I've worked on</h2>
+    </div>
+    <div class="projects-grid reveal">
+      <!-- Placeholder 1 -->
+      <div class="proj-card">
+        <div class="proj-placeholder">
+          <div class="placeholder-icon">🖼️</div>
+          <div class="placeholder-text">Project coming soon</div>
+        </div>
+        <div class="proj-body">
+          <span class="proj-type proj-type-placeholder">Your Project</span>
+          <div class="proj-title">Share your project title here</div>
+          <div class="proj-desc">Drop in a short description of what you did, what tools you used, and what the impact was.</div>
+        </div>
+      </div>
+
+      <!-- Placeholder 2 -->
+      <div class="proj-card">
+        <div class="proj-placeholder">
+          <div class="placeholder-icon">🖼️</div>
+          <div class="placeholder-text">Project coming soon</div>
+        </div>
+        <div class="proj-body">
+          <span class="proj-type proj-type-placeholder">Your Project</span>
+          <div class="proj-title">Share your project title here</div>
+          <div class="proj-desc">Drop in a short description of what you did, what tools you used, and what the impact was.</div>
+        </div>
+      </div>
+
+      <!-- Placeholder 3 -->
+      <div class="proj-card">
+        <div class="proj-placeholder">
+          <div class="placeholder-icon">🖼️</div>
+          <div class="placeholder-text">Project coming soon</div>
+        </div>
+        <div class="proj-body">
+          <span class="proj-type proj-type-placeholder">Your Project</span>
+          <div class="proj-title">Share your project title here</div>
+          <div class="proj-desc">Drop in a short description of what you did, what tools you used, and what the impact was.</div>
+        </div>
+      </div>
+
+      <!-- Placeholder 4 -->
+      <div class="proj-card">
+        <div class="proj-placeholder">
+          <div class="placeholder-icon">🖼️</div>
+          <div class="placeholder-text">Project coming soon</div>
+        </div>
+        <div class="proj-body">
+          <span class="proj-type proj-type-placeholder">Your Project</span>
+          <div class="proj-title">Share your project title here</div>
+          <div class="proj-desc">Drop in a short description of what you did, what tools you used, and what the impact was.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-inner">
+    <h2 class="footer-title">Let's<br><em>connect</em></h2>
+    <p class="footer-sub">Whether it's a conversation about events, automation, or community — I'd love to hear from you.</p>
+    <a href="mailto:swetha.hariharan@example.com" class="footer-email">swetha.hariharan@example.com</a>
+    <div class="footer-bottom">
+      <span>© 2024 Swetha Hariharan</span>
+      <div class="footer-links">
+        <a href="#">LinkedIn</a>
+        <a href="#">Twitter</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+}, {threshold:0.08,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
